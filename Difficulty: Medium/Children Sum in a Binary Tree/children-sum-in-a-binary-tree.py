@@ -10,31 +10,27 @@ class Node:
 class Solution:
     def isSumProperty(self, root):
         # code here
-        def fn(root):
-            if (root == None):
-                # print("None")
-                return True
-                
-            if (not root.left and not root.right):
-                # print("No Children")
-                return True
+        def fn(node):
+            if node == None:
+                return None
             
-            # print(root.data)
-
+            left = fn(node.left)
+            right = fn(node.right)
             
-            leftval = 0
-            rightval = 0
-                
-            if (root.left):
-                leftval = root.left.data
-                
+            if left is False or right is False:
+                return False
             
-            if (root.right):
-                rightval = root.right.data
-                
-            # print(root.data == leftval + rightval , fn(root.left) , (root.right))
-                
-                
-            return root.data == leftval + rightval and fn(root.left) and fn(root.right)
-            
+            if left is None and right is None:
+                return node.data 
+            leftVal = 0
+            rightVal = 0
+            if node.left:
+                leftVal = node.left.data
+            if node.right:
+                rightVal = node.right.data
+            if node.data != leftVal + rightVal:
+                return False
+            return True
+        # print(fn(root))
+        # return False
         return fn(root)
