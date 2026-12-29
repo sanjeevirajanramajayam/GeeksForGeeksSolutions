@@ -2,13 +2,14 @@ from functools import cache
 class Solution:
     def matrixMultiplication(self, arr):
         # code here
+        
         @cache
-        def mcm(i, j):
+        def fn(i, j):
             if i == j:
-                return 0
+                return 0 
             mini = float('inf')
             for k in range(i, j):
-                steps = arr[i - 1] * arr[k] * arr[j] + mcm(i, k) + mcm(k + 1, j) 
-                mini = min(mini, steps)
+                mini = min(mini, arr[i - 1] * arr[k] * arr[j] + fn(k + 1, j) + fn(i, k))
             return mini
-        return mcm(1, len(arr) - 1)
+        
+        return fn(1, len(arr) - 1)
