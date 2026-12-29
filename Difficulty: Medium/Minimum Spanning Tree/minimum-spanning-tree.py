@@ -1,20 +1,18 @@
 class Solution:
-    def spanningTree(self, V: int, edges: list[list[int]]) -> int:
-        pq = [(0, 0, -1)]
-              #wt  #node    #parent    
-        visited = set()
+    def primMST(self, adj: list[list[list[int]]]) -> int:
+        # code here
+        heap = [(0, 0)]
+        # adjList = [[] for i in range(len(adj))]
         ans = 0
-        adjList = [[] for i in range(V)]
-        for startNode, endNode, wt in edges:
-            adjList[startNode].append((endNode, wt))
-            adjList[endNode].append((startNode, wt))
-
-        while pq:
-            wt, node, parent = heapq.heappop(pq)
+        visited = set()
+        while heap:
+            dist, node = heapq.heappop(heap)
             if node in visited:
                 continue
-            ans += wt
+            ans += dist
             visited.add(node)
-            for nnode, nwt in adjList[node]:
-                heapq.heappush(pq, (nwt, nnode, node))
+            for nnode, wt in adj[node]:
+                if nnode not in visited:
+                    heapq.heappush(heap, (wt, nnode))
+            # print(heap, ans)
         return ans
