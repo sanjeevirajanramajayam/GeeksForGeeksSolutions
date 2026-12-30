@@ -1,14 +1,14 @@
 class Solution:
-    def longestSubarray(self, arr, k):  
-        # code here
+    def longestSubarray(self, nums: list[int], k: int) -> int:  
+        hash = {0 : -1}
         ans = 0
-        hashmap = {0 : -1}
-        currSum = 0
-        for i in range(len(arr)):
-            currSum += arr[i]
-            if currSum - k in hashmap:
-                ans = max(ans, i - hashmap[currSum - k])
-            if currSum not in hashmap:
-                hashmap[currSum] = i
+        currSum = 0 
+        for r in range(len(nums)):
+            currSum += nums[r]
+            if currSum - k in hash:
+                ans = max(ans, r - hash[currSum - k] )
+            if currSum not in hash:
+                hash[currSum] = r
+
+            # print(hash, ans)
         return ans
-            
