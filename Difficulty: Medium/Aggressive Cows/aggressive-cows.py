@@ -2,29 +2,24 @@ class Solution:
     def aggressiveCows(self, arr, k):
         # code here
         arr.sort()
-        def cowCnt(minDist):
-            last = arr[0]
-            cows = 1
-            currDist = 0
-            for i in range(1, len(arr)):
-                currDist = arr[i] - last
-                if currDist >= minDist:
-                    cows += 1
-                    currDist = 0
-                    last = arr[i]
-            return cows
         
+        def fn(minDist):
+            cows = 1
+            last = arr[0]
+            for i in range(1, len(arr)):
+                dist = arr[i] - last 
+                if dist >= minDist:
+                    cows += 1
+                    last = arr[i]
+            return cows 
+        # print(fn(8))
+        ans = 0
         low = 1
-        high = max(arr) - min(arr)
-        ans = -1
+        high = max(arr) - min(arr) + 1
         while low <= high:
             mid = (low + high) // 2
-            # print(cowCnt(mid), mid)
-            # print(low, high, mid, cowCnt(mid))
-            if cowCnt(mid) >= k:
-                ans = mid
+            if fn(mid) >= k:
                 low = mid + 1
             else:
                 high = mid - 1
-        
-        return ans
+        return high
